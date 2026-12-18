@@ -1,5 +1,22 @@
 # Bristol Climate & Ground Conditions — 5.1.0
 
+## What happens when the order of tests changes?
+
+Each adjusted probability must stay with the original comparison, including ties. The arithmetic check uses an unsorted series. The separate data-quality check covers incomplete months, sentinel values and partial years.
+
+[Open the related dashboard or methods page](https://sebastienspiess.ch/commissions/bristol-climate/case-study/)
+
+### Local check · 18 December 2026
+
+From the repository root, use Node.js and the packages in requirements.txt to check rank alignment, adjusted probabilities and observation coverage without fetching weather data.
+
+~~~sh
+python test_quality.py
+node test_math.cjs
+~~~
+
+Earlier release manifests and citations refer to their dated snapshots. The local check covers the source in this branch.
+
 Reviewed 10 September 2026. Regional observations, local stations, ERA5 model estimates and geological indexes remain separate.
 
 ## Reproduce annual extremes
